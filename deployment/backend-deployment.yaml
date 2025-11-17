@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-app
+spec:
+  # Run two replicas for redundancy
+  replicas: 2 
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+        tier: application # Crucial label for Calico NetworkPolicy
+    spec:
+      containers:
+      - name: backend-container
+        # Use a simple Nginx image as a placeholder for your API
+        image: nginx:1.23.3-alpine 
+        ports:
+        - containerPort: 80 # Common web server/API port

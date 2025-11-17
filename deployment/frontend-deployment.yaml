@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-web
+spec:
+  # Run two replicas for redundancy
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+        tier: web  # Crucial label for Calico NetworkPolicy
+    spec:
+      containers:
+      - name: frontend-container
+        # Standard web server image
+        image: nginx:1.23.3-alpine 
+        ports:
+        - containerPort: 80 # Standard HTTP port

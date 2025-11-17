@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-redis
+spec:
+  # We only need one instance of the database
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+        tier: data  # Crucial label for Calico NetworkPolicy
+    spec:
+      containers:
+      - name: redis
+        image: redis:6.2.6-alpine # Lightweight Redis image
+        ports:
+        - containerPort: 6379 # Standard Redis port
