@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firewall Simulator - Network Policy Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Firewall Simulator Dashboard</h1>
+        <p class="subtitle">Network Policy Monitoring & Metrics</p>
+        <button id="refreshBtn" onclick="loadMetrics()">Refresh Data</button>
+      </header>
+
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <div class="card">
+          <h3>Total Tests</h3>
+          <p class="metric" id="totalTests">-</p>
+        </div>
+        <div class="card">
+          <h3>Success Rate</h3>
+          <p class="metric" id="successRate">-</p>
+        </div>
+        <div class="card">
+          <h3>Avg Latency</h3>
+          <p class="metric" id="avgLatency">-</p>
+        </div>
+        <div class="card">
+          <h3>Unauthorized Attempts</h3>
+          <p class="metric danger" id="unauthorizedAttempts">-</p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <h3>Policy Decisions</h3>
+          <canvas id="policyChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <h3>Latency Distribution</h3>
+          <canvas id="latencyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Test Results Table -->
+      <div class="card">
+        <h3>Recent Test Results</h3>
+        <table id="testResults">
+          <thead>
+            <tr>
+              <th>Test Name</th>
+              <th>Source</th>
+              <th>Target</th>
+              <th>Expected</th>
+              <th>Decision</th>
+              <th>Latency</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Policy Coverage -->
+      <div class="card">
+        <h3>Active Network Policies</h3>
+        <div id="policiesList" class="policies-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <footer>
+        <p>Last updated: <span id="lastUpdated">-</span></p>
+      </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

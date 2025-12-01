@@ -66,12 +66,23 @@ Our application is a standard three-tier stack deployed using Kubernetes labels.
 
 ## 4. Monitoring & Dashboard Development (Role 4: MonRos3)
 
-The monitoring system collects network policy enforcement metrics and displays them in a real-time dashboard. It validates firewall rules by testing allowed and blocked traffic patterns.
+The monitoring system collects network policy enforcement metrics and displays them in a dashboard. It validates firewall rules by testing allowed and blocked traffic patterns.
 
 ### Components
 
-- Monitoring Script
-- Dashboard
+**Monitoring Script** (`traffic-tests/monitor.py`)
+
+- Tests network connectivity between pods
+- Measures request latency and success rates
+- Captures policy enforcement decisions (allow/deny)
+- Stores results in JSON format for dashboard consumption
+
+**Dashboard** (`dashboard/`)
+
+- Real-time visualization of policy decisions
+- Performance metrics (latency, success rates)
+- Security event tracking
+- Active network policy coverage
 
 ### Metrics Collected
 
@@ -91,3 +102,30 @@ The monitoring system collects network policy enforcement metrics and displays t
 
 - Unauthorized access attempts
 - Policy coverage status
+
+### How to Use:
+
+**1. Collect metrics by running the monitoring script:**
+
+```bash
+cd traffic-tests
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python monitor.py
+```
+
+**2. Start the dashboard server:**
+
+```bash
+cd dashboard
+python3 -m http.server 3000
+```
+
+**3. View the dashboard:**
+
+Open `http://localhost:3000` in your browser.
+
+**4. Update metrics:**
+
+Run `python monitor.py` from the `traffic-tests` directory, then click "Refresh Data" on the dashboard to see updated results.
