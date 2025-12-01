@@ -1,5 +1,4 @@
-# Firewall-Simulator-
-
+# Firewall-Simulator
 
 This repository contains the infrastructure setup for our Kubernetes Network Policy firewall project. The goal is to deploy a multi-tier microservice application and apply Calico NetworkPolicies to restrict traffic flows, simulating a zero-trust network environment.
 
@@ -10,9 +9,10 @@ This repository contains the infrastructure setup for our Kubernetes Network Pol
 ### Prerequisites
 
 You must have the following installed on your local machine:
-* **Docker Desktop** (Running the Apple Silicon version for Mac users).
-* **Minikube** (Installed via Homebrew/Chocolatey).
-* **kubectl** (Installed via Homebrew/Chocolatey).
+
+- **Docker Desktop** (Running the Apple Silicon version for Mac users).
+- **Minikube** (Installed via Homebrew/Chocolatey).
+- **kubectl** (Installed via Homebrew/Chocolatey).
 
 ### Setup Instructions
 
@@ -52,13 +52,42 @@ Once the script completes, verify the applications are running:
 
 Our application is a standard three-tier stack deployed using Kubernetes labels. **Role 2 (Network Security)** will use these specific labels to define all policy rules.
 
-| Application | Pod Label (`app`) | Tier Label (`tier`) | Function |
-| :--- | :--- | :--- | :--- |
-| **Frontend** | `app: frontend` | `tier: web` | Public-facing service, only accepts external traffic. |
-| **Backend** | `app: backend` | `tier: application` | API service, only accepts traffic from the Frontend. |
-| **Database** | `app: db` | `tier: data` | Redis database, only accepts traffic from the Backend. |
+| Application  | Pod Label (`app`) | Tier Label (`tier`) | Function                                               |
+| :----------- | :---------------- | :------------------ | :----------------------------------------------------- |
+| **Frontend** | `app: frontend`   | `tier: web`         | Public-facing service, only accepts external traffic.  |
+| **Backend**  | `app: backend`    | `tier: application` | API service, only accepts traffic from the Frontend.   |
+| **Database** | `app: db`         | `tier: data`        | Redis database, only accepts traffic from the Backend. |
 
 ---
 
 ## 🖼️ 3. Pod Relationship Diagram
+
 #my diagram here
+
+## 4. Monitoring & Dashboard Development (Role 4: MonRos3)
+
+The monitoring system collects network policy enforcement metrics and displays them in a real-time dashboard. It validates firewall rules by testing allowed and blocked traffic patterns.
+
+### Components
+
+- Monitoring Script
+- Dashboard
+
+### Metrics Collected
+
+**Network Policy Metrics:**
+
+- Total policy decisions (allow/deny counts)
+- Policy violations attempted
+- Top blocked connections
+
+**Performance Metrics:**
+
+- Request latency across service tiers
+- Request success rates
+- Response time distribution
+
+**Security Metrics:**
+
+- Unauthorized access attempts
+- Policy coverage status

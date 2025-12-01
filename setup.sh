@@ -66,27 +66,18 @@ echo ""
 echo "Found Task 1 services:"
 kubectl get services -l 'app in (frontend,backend,db)'
 
+# Delete existing CNI if present
+minikube ssh -- sudo rm -rf /etc/cni/net.d/*
+
 # Install Calico CNI for advanced NetworkPolicies
 echo ""
-echo "Installing Calico CNI for advanced networking capabilities..."
-kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.4/manifests/tigera-operator.yaml
-kubectl wait --for=condition=Available deployment/tigera-operator -n tigera-operator --timeout=300s
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/calico.yaml
 
-cat <<EOF | kubectl apply -f -
-apiVersion: operator.tigera.io/v1
-kind: Installation
-metadata:
-  name: default
-spec:
-  calicoNetwork:
-    ipPools:
-    - blockSize: 26
-      cidr: 192.168.0.0/16
-      encapsulation: VXLANCrossSubnet
-      natOutgoing: Enabled
-EOF
+echo "Waiting for Calico to be ready..."
+kubectl wait --for=condition=Ready pods -l k8s-app=calico-node -n kube-system --timeout=300s
+kubectl wait --for=condition=Ready pods -l k8s-app=calico-kube-controllers -n kube-system --timeout=300s
 
-kubectl wait --for=condition=Ready pods -l k8s-app=calico-node -n calico-system --timeout=300s
+echo "Calico installed successfully!"
 
 # Apply NetworkPolicies to secure Task 1's applications
 echo ""
@@ -119,6 +110,15 @@ echo "NetworkPolicies Applied:"
 kubectl get networkpolicy
 echo ""
 
+# Deploy test clients
+echo "  → Deploying test clients..."
+kubectl apply -f deployment/test-clients.yaml
+
+# Wait for test clients to be ready
+echo "Waiting for test clients to be ready..."
+kubectl wait --for=condition=Ready pod/traffic-client --timeout=120s
+kubectl wait --for=condition=Ready pod/attacker-client --timeout=120s
+
 # Show deployed resources
 echo ""
 echo "Deployment complete!"
@@ -128,6 +128,15 @@ kubectl get pods
 echo ""
 echo "Services:"
 kubectl get services
+
+# Print Dashboard URL
+echo ""
+echo "========================================="
+echo "  Access Dashboard Application:"
+echo "========================================="
+echo ""
+echo "127.0.0.1:3000"
+echo ""
 
 # Get frontend URL
 echo ""
