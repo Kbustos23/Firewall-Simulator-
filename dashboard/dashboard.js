@@ -120,7 +120,7 @@ function updateTestResultsTable(results) {
     const badgeClass = result.passed
       ? "badge bg-success badge-pass"
       : "badge bg-danger badge-fail";
-    const statusText = result.passed ? "✅ Pass" : "❌ Fail";
+    const statusText = result.passed ? "Pass" : "Fail";
     const decisionClass =
       result.decision === "allowed" ? "decision-allowed" : "decision-blocked";
 

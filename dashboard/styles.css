@@ -1,13 +1,18 @@
 /* Custom color palette */
 :root {
+  --bg-eggshell: #f3efe0;
+  --bg-light: #f8f9fa;
   --aquamarine: #7fefbd;
   --deep-twilight: #120450;
   --dusty-grape: #585481;
   --true-cobalt: #19297c;
+  --border-light: #e0e0e0;
 }
 
 body {
-  background: var(--dusty-grape);
+  background: var(--bg-light); /* Changed from eggshell to lighter gray */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
 }
 
 /* Custom button colors */
@@ -23,18 +28,24 @@ body {
 
 /* Card styling */
 .card {
-  border: none;
+  border: 1px solid var(--border-light);
   border-radius: 0.375rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Subtle shadow */
 }
 
 .card-title {
   color: var(--deep-twilight);
   font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
 }
 
 /* Header styling */
 h1 {
   color: var(--deep-twilight);
+  font-weight: 700;
 }
 
 .text-muted {
@@ -44,12 +55,17 @@ h1 {
 /* Metrics */
 .metric {
   color: var(--true-cobalt);
-  font-weight: bold;
+  font-weight: 700;
   margin: 0;
+  line-height: 1.2;
+}
+
+.metric.display-4 {
+  font-size: 2.5rem;
 }
 
 .metric-danger {
-  color: #e74c3c;
+  color: #dc3545;
 }
 
 /* Chart cards */
@@ -62,44 +78,87 @@ h1 {
 }
 
 /* Table styling */
+.table {
+  font-size: 0.875rem;
+}
+
 .table thead {
-  background-color: #ffffff;
+  background-color: var(--bg-light);
+  border-bottom: 2px solid var(--border-light);
 }
 
 .table thead th {
   color: var(--deep-twilight);
   font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.75rem;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafb;
 }
 
 /* Status badges */
 .badge-pass {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: #d1fae5;
+  color: #065f46;
+  font-weight: 600;
 }
 
 .badge-fail {
-  background-color: #f8d7da;
-  color: #721c24;
+  background-color: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
 }
 
 .decision-allowed {
-  color: #28a745;
+  color: #059669;
   font-weight: 600;
 }
 
 .decision-blocked {
-  color: #dc3545;
+  color: #dc2626;
   font-weight: 600;
 }
 
-/* Policy items */
+/* Policy items - pop of aquamarine */
 .policy-item {
-  background-color: #eee5e9;
-  padding: 0.75rem;
-  border-radius: 0.25rem;
-  border-left: 0.25rem solid var(--aquamarine);
+  background-color: white;
+  padding: 0.875rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--aquamarine); /* Accent color! */
+  transition: box-shadow 0.2s;
+}
+
+.policy-item:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .policy-item strong {
   color: var(--deep-twilight);
+  font-size: 0.875rem;
+}
+
+.policy-item small {
+  color: var(--dusty-grape);
+  font-size: 0.75rem;
+}
+
+/* Footer */
+footer .card-body {
+  padding: 1rem;
+}
+
+/* Responsive sizing */
+@media (max-width: 768px) {
+  .metric.display-4 {
+    font-size: 2rem;
+  }
 }
