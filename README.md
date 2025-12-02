@@ -1,5 +1,4 @@
-# Firewall-Simulator-
-
+# Firewall-Simulator
 
 This repository contains the infrastructure setup for our Kubernetes Network Policy firewall project. The goal is to deploy a multi-tier microservice application and apply Calico NetworkPolicies to restrict traffic flows, simulating a zero-trust network environment.
 
@@ -10,9 +9,10 @@ This repository contains the infrastructure setup for our Kubernetes Network Pol
 ### Prerequisites
 
 You must have the following installed on your local machine:
-* **Docker Desktop** (Running the Apple Silicon version for Mac users).
-* **Minikube** (Installed via Homebrew/Chocolatey).
-* **kubectl** (Installed via Homebrew/Chocolatey).
+
+- **Docker Desktop** (Running the Apple Silicon version for Mac users).
+- **Minikube** (Installed via Homebrew/Chocolatey).
+- **kubectl** (Installed via Homebrew/Chocolatey).
 
 ### Setup Instructions
 
@@ -52,13 +52,81 @@ Once the script completes, verify the applications are running:
 
 Our application is a standard three-tier stack deployed using Kubernetes labels. **Role 2 (Network Security)** will use these specific labels to define all policy rules.
 
-| Application | Pod Label (`app`) | Tier Label (`tier`) | Function |
-| :--- | :--- | :--- | :--- |
-| **Frontend** | `app: frontend` | `tier: web` | Public-facing service, only accepts external traffic. |
-| **Backend** | `app: backend` | `tier: application` | API service, only accepts traffic from the Frontend. |
-| **Database** | `app: db` | `tier: data` | Redis database, only accepts traffic from the Backend. |
+| Application  | Pod Label (`app`) | Tier Label (`tier`) | Function                                               |
+| :----------- | :---------------- | :------------------ | :----------------------------------------------------- |
+| **Frontend** | `app: frontend`   | `tier: web`         | Public-facing service, only accepts external traffic.  |
+| **Backend**  | `app: backend`    | `tier: application` | API service, only accepts traffic from the Frontend.   |
+| **Database** | `app: db`         | `tier: data`        | Redis database, only accepts traffic from the Backend. |
 
 ---
 
 ## 🖼️ 3. Pod Relationship Diagram
+
 #my diagram here
+
+## 4. Monitoring & Dashboard Development (Role 4: MonRos3)
+
+The monitoring system collects network policy enforcement metrics and displays them in a dashboard. It validates firewall rules by testing allowed and blocked traffic patterns.
+
+### Components
+
+**Monitoring Script** (`traffic-tests/monitor.py`)
+
+- Tests network connectivity between pods
+- Measures request latency and success rates
+- Captures policy enforcement decisions (allow/deny)
+- Stores results in JSON format for dashboard consumption
+
+**Dashboard** (`dashboard/`)
+
+- Real-time visualization of policy decisions
+- Performance metrics (latency, success rates)
+- Security event tracking
+- Active network policy coverage
+
+### Metrics Collected
+
+**Network Policy Metrics:**
+
+- Total policy decisions (allow/deny counts)
+- Policy violations attempted
+- Top blocked connections
+
+**Performance Metrics:**
+
+- Request latency across service tiers
+- Request success rates
+- Response time distribution
+
+**Security Metrics:**
+
+- Unauthorized access attempts
+- Policy coverage status
+
+### How to Use:
+
+**1. Collect metrics by running the testing and monitoring scripts:**
+
+```bash
+virtualenv .venv.                 # Create virtual environment
+source .venv/bin/activate         # Activate virtual environment
+./setup.sh                        # Deploys cluster with Calico + test clients
+cd traffic-tests                  # Change directory into traffic tests folder
+pip install -r requirements.txt   # Install required package
+python monitor.py.                # Run monitor.py script
+```
+
+**2. Start the dashboard server:**
+
+```bash
+cd dashboard
+python3 -m http.server 3000
+```
+
+**3. View the dashboard:**
+
+Open `http://localhost:3000` in your browser.
+
+**4. Update metrics:**
+
+Run `python monitor.py` from the `traffic-tests` directory, then click "Refresh Data" on the dashboard to see updated results.

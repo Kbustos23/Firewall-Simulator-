@@ -1,0 +1,28 @@
+tests:
+  # Normal traffic from “legit” client
+  - name: "traffic_client_to_backend_allowed"
+    source_namespace: "default"
+    source_pod: "traffic-client"
+    target_url: "http://backend-service:80/"
+    expected: "allow"
+
+  - name: "traffic_client_to_frontend_allowed"
+    source_namespace: "default"
+    source_pod: "traffic-client"
+    target_url: "http://frontend-service:80/"
+    expected: "allow"
+
+  # Attack traffic from “malicious” client
+  - name: "attacker_to_backend_denied"
+    source_namespace: "default"
+    source_pod: "attacker-client"
+    target_url: "http://backend-service:80/"
+    expected: "deny"
+
+  - name: "attacker_to_frontend_denied"
+    source_namespace: "default"
+    source_pod: "attacker-client"
+    target_url: "http://frontend-service:80/"
+    expected: "deny"
+
+  

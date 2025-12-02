@@ -1,0 +1,25 @@
+# Legitimate traffic client [has role: client label -  should be allowed to access frontend service]
+apiVersion: v1
+kind: Pod
+metadata:
+  name: traffic-client
+  labels:
+    role: client
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.1.2
+      command: ["sleep", "infinity"]
+---
+# Attacker client [no role label - should be denied]
+apiVersion: v1
+kind: Pod
+metadata:
+  name: attacker-client
+  labels:
+    role: attacker
+spec:
+  containers:
+    - name: curl
+      image: curlimages/curl:8.1.2
+      command: ["sleep", "infinity"]
