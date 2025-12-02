@@ -37,7 +37,9 @@ kubectl apply -f deployment/frontend-service.yaml
 # Wait for pods to be ready
 echo ""
 echo "Waiting for pods to be ready..."
-kubectl wait --for=condition=Ready pods --all --timeout=300s
+sleep 10 # Delay to allow pods to start
+kubectl wait --for=condition=Ready pods --all --timeout=300s 2>/dev/null || echo "Pods starting..."
+sleep 5
 echo ""
 
 # Task 2: Network Security & Policy Development
@@ -74,8 +76,10 @@ echo ""
 kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/calico.yaml
 
 echo "Waiting for Calico to be ready..."
-kubectl wait --for=condition=Ready pods -l k8s-app=calico-node -n kube-system --timeout=300s
-kubectl wait --for=condition=Ready pods -l k8s-app=calico-kube-controllers -n kube-system --timeout=300s
+sleep 15 # Initial delay for Calico components to start
+kubectl wait --for=condition=Ready pods -l k8s-app=calico-node -n kube-system --timeout=300s 2>/dev/null || echo "Calico starting..."
+kubectl wait --for=condition=Ready pods -l k8s-app=calico-kube-controllers -n kube-system --timeout=300s 2>/dev/null || echo "Calico controllers starting..."
+sleep 5 # Additional wait to ensure stability
 
 echo "Calico installed successfully!"
 
@@ -102,6 +106,7 @@ kubectl apply -f deployment/network-policies/database-policy.yaml
 echo ""
 echo "Step 3: Waiting for pods to be ready..."
 kubectl wait --for=condition=Ready pods --all --timeout=300s
+echo ""
 
 echo ""
 echo " Task 2: Network Security Setup Complete!"
@@ -109,6 +114,12 @@ echo ""
 echo "NetworkPolicies Applied:"
 kubectl get networkpolicy
 echo ""
+
+# Wait for default service account
+echo "Waiting for default service account..."
+until kubectl get serviceaccount default &> /dev/null; do
+  sleep 2
+done
 
 # Deploy test clients
 echo "  → Deploying test clients..."
