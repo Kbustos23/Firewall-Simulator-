@@ -1,15 +1,15 @@
 {
   "summary": {
-    "timestamp": "2025-11-30T20:40:18.239724",
+    "timestamp": "2025-12-01T21:27:21.677390",
     "total_tests": 4,
     "passed_tests": 2,
     "success_rate": 50.0,
     "total_allowed": 0,
     "total_blocked": 4,
     "unauthorized_attempts": 0,
-    "avg_latency_ms": 5153.23,
-    "min_latency_ms": 5121.38,
-    "max_latency_ms": 5236.7,
+    "avg_latency_ms": 5146.67,
+    "min_latency_ms": 5127.7,
+    "max_latency_ms": 5197.87,
     "total_policies": 5,
     "total_pods": 7
   },
@@ -21,8 +21,8 @@
       "expected": "allow",
       "decision": "blocked",
       "status_code": null,
-      "latency_ms": 5236.7,
-      "timestamp": "2025-11-30T20:40:02.753320",
+      "latency_ms": 5197.87,
+      "timestamp": "2025-12-01T21:27:06.169820",
       "passed": false
     },
     {
@@ -32,8 +32,8 @@
       "expected": "allow",
       "decision": "blocked",
       "status_code": null,
-      "latency_ms": 5123.87,
-      "timestamp": "2025-11-30T20:40:07.877414",
+      "latency_ms": 5127.7,
+      "timestamp": "2025-12-01T21:27:11.297788",
       "passed": false
     },
     {
@@ -43,8 +43,8 @@
       "expected": "deny",
       "decision": "blocked",
       "status_code": null,
-      "latency_ms": 5130.97,
-      "timestamp": "2025-11-30T20:40:13.008551",
+      "latency_ms": 5133.36,
+      "timestamp": "2025-12-01T21:27:16.431349",
       "passed": true
     },
     {
@@ -54,8 +54,8 @@
       "expected": "deny",
       "decision": "blocked",
       "status_code": null,
-      "latency_ms": 5121.38,
-      "timestamp": "2025-11-30T20:40:18.130140",
+      "latency_ms": 5127.73,
+      "timestamp": "2025-12-01T21:27:21.559271",
       "passed": true
     }
   ],
@@ -87,23 +87,23 @@
       "status": "Running"
     },
     {
-      "name": "backend-app-6fc466d7fb-f7fst",
+      "name": "backend-app-6fc466d7fb-nv9ct",
       "status": "Running"
     },
     {
-      "name": "backend-app-6fc466d7fb-wxvmf",
+      "name": "backend-app-6fc466d7fb-ztrsg",
       "status": "Running"
     },
     {
-      "name": "db-redis-6d97bf8d96-fctxc",
+      "name": "db-redis-6d97bf8d96-mftsb",
       "status": "Running"
     },
     {
-      "name": "frontend-web-5759568c54-j4cnq",
+      "name": "frontend-web-5759568c54-nd8wb",
       "status": "Running"
     },
     {
-      "name": "frontend-web-5759568c54-txvwd",
+      "name": "frontend-web-5759568c54-pc7lz",
       "status": "Running"
     },
     {

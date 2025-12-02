@@ -129,21 +129,24 @@ echo ""
 echo "Services:"
 kubectl get services
 
-# Print Dashboard URL
+# Display next steps for dashboard usage
 echo ""
 echo "========================================="
-echo "  Access Dashboard Application:"
+echo "  Next Steps: Using the Dashboard"
 echo "========================================="
 echo ""
-echo "127.0.0.1:3000"
+echo "1. Generate monitoring data:"
+echo "   cd traffic-tests"
+echo "   source venv/bin/activate"
+echo "   pip install -r requirements.txt"
+echo "   python monitor.py"
 echo ""
-
-# Get frontend URL
+echo "2. Start the dashboard server:"
+echo "   cd dashboard"
+echo "   python3 -m http.server 3000"
 echo ""
-echo "========================================="
-echo "  Access Frontend Application:"
-echo "========================================="
-minikube service frontend-service --url
+echo "3. Open in browser: http://localhost:3000"
 echo ""
-echo "Copy the URL above and paste it into your browser"
+echo "Note: Keep the server running in a separate terminal"
+echo "      to view the dashboard."
 echo ""

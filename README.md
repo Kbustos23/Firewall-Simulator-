@@ -105,14 +105,15 @@ The monitoring system collects network policy enforcement metrics and displays t
 
 ### How to Use:
 
-**1. Collect metrics by running the monitoring script:**
+**1. Collect metrics by running the testing and monitoring scripts:**
 
 ```bash
-cd traffic-tests
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python monitor.py
+virtualenv .venv.                 # Create virtual environment
+source .venv/bin/activate         # Activate virtual environment
+./setup.sh                        # Deploys cluster with Calico + test clients
+cd traffic-tests                  # Change directory into traffic tests folder
+pip install -r requirements.txt   # Install required package
+python monitor.py.                # Run monitor.py script
 ```
 
 **2. Start the dashboard server:**

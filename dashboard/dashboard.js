@@ -83,8 +83,8 @@ function updateCharts(data) {
         {
           label: "Latency (ms)",
           data: latencies,
-          backgroundColor: "#667eea",
-          borderColor: "#5568d3",
+          backgroundColor: "#19297C",
+          borderColor: "#120450",
           borderWidth: 1,
         },
       ],
@@ -117,7 +117,9 @@ function updateTestResultsTable(results) {
   results.forEach((result) => {
     const row = document.createElement("tr");
 
-    const statusClass = result.passed ? "status-pass" : "status-fail";
+    const badgeClass = result.passed
+      ? "badge bg-success badge-pass"
+      : "badge bg-danger badge-fail";
     const statusText = result.passed ? "✅ Pass" : "❌ Fail";
     const decisionClass =
       result.decision === "allowed" ? "decision-allowed" : "decision-blocked";
@@ -129,7 +131,7 @@ function updateTestResultsTable(results) {
             <td>${result.expected}</td>
             <td class="${decisionClass}">${result.decision.toUpperCase()}</td>
             <td>${result.latency_ms}ms</td>
-            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td><span class="${badgeClass}">${statusText}</span></td>
         `;
 
     tbody.appendChild(row);
@@ -141,13 +143,15 @@ function updatePoliciesList(policies) {
   container.innerHTML = "";
 
   policies.forEach((policy) => {
-    const policyItem = document.createElement("div");
-    policyItem.className = "policy-item";
-    policyItem.innerHTML = `
-            <strong>${policy.name}</strong><br>
-            <small>${policy.namespace}</small>
+    const col = document.createElement("div");
+    col.className = "col";
+    col.innerHTML = `
+            <div class="policy-item">
+                <strong>${policy.name}</strong><br>
+                <small class="text-muted">${policy.namespace}</small>
+            </div>
         `;
-    container.appendChild(policyItem);
+    container.appendChild(col);
   });
 }
 
