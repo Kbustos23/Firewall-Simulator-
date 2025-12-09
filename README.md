@@ -1,10 +1,10 @@
 # Firewall-Simulator
 
-This repository contains the infrastructure setup for our Kubernetes Network Policy firewall project. The goal is to deploy a multi-tier microservice application and apply Calico NetworkPolicies to restrict traffic flows, simulating a zero-trust network environment.
+This repository contains the infrastructure setup for our Kubernetes Network Policy firewall project. The goal is to deploy a multi-tier microservice application and apply NetworkPolicies to restrict traffic flows.
 
 ---
 
-## 💻 1. Infrastructure Setup (Role 1: K. Bustos)
+##  1. Infrastructure Setup (Role 1: K. Bustos)
 
 ### Prerequisites
 
@@ -50,7 +50,7 @@ Once the script completes, verify the applications are running:
 
 ## 🎨 2. App Architecture
 
-Our application is a standard three-tier stack deployed using Kubernetes labels. **Role 2 (Network Security)** will use these specific labels to define all policy rules.
+Our application is a standard three-tier stack deployed using Kubernetes labels. 
 
 | Application  | Pod Label (`app`) | Tier Label (`tier`) | Function                                               |
 | :----------- | :---------------- | :------------------ | :----------------------------------------------------- |
@@ -62,7 +62,7 @@ Our application is a standard three-tier stack deployed using Kubernetes labels.
 
 ## 🖼️ 3. Pod Relationship Diagram
 
-#my diagram here
+<img width="2064" height="986" alt="firewallsimimage" src="https://github.com/user-attachments/assets/4fbee751-cacc-40e1-acd1-cf435a403d25" />
 
 ## 4. Monitoring & Dashboard Development (Role 4: MonRos3)
 
