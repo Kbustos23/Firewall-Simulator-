@@ -61,8 +61,8 @@ Our application is a standard three-tier stack deployed using Kubernetes labels.
 ---
 
 ## 🖼️ 3. Pod Relationship Diagram
+<img width="900" height="640" alt="pictureee" src="https://github.com/user-attachments/assets/5bcdc0a4-56bb-4dd9-ae73-167d4355f643" />
 
-<img width="2064" height="986" alt="firewallsimimage" src="https://github.com/user-attachments/assets/4fbee751-cacc-40e1-acd1-cf435a403d25" />
 
 ## 4. Monitoring & Dashboard Development (Role 4: MonRos3)
 
